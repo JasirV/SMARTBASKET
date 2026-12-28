@@ -1,0 +1,4 @@
+barcode,slug,name_en,name_ar,brand,category_slug,size,description_en,image_url
+6290000000011,demo-full-cream-milk-1l,Full Cream Milk 1 L,حليب كامل الدسم ١ لتر,Demo Dairy,dairy,1 L,Fresh full cream milk., 
+6290000000134,demo-whole-wheat-bread-400g,Whole Wheat Bread 400 g,خبز قمح كامل ٤٠٠ غرام,Demo Bakery,bakery,400 g,Whole wheat sandwich bread.,
+6290000000141,demo-cucumber-500g,Cucumber 500 g,خيار ٥٠٠ غرام,,produce,500 g,Fresh local cucumber.,

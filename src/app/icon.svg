@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SmartBasket UAE">
+  <rect width="64" height="64" rx="14" fill="#166534"/>
+  <path d="M24 27c0-6.2 3.6-10.5 8-10.5s8 4.3 8 10.5" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M13 25h38l-4.2 22H17.2L13 25Z" fill="#ffffff"/>
+  <path d="M26 33v8M32 33v8M38 33v8" fill="none" stroke="#166534" stroke-width="2.8" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,5 @@
+supermarket_slug,branch_slug,product_barcode,product_slug,product_name_en,product_size,price,currency,in_stock,source_reference,source_url,verified_at,notes
+demo-fresh-market,al-barsha-demo,6290000000011,,,,7.25,AED,true,DEMO-PRICE-001,,2026-12-27,Sample shelf tag
+demo-fresh-market,al-barsha-demo,6290000000134,,,,6.50,AED,true,DEMO-PRICE-002,,2026-12-27,Sample shelf tag
+demo-value-grocers,al-reem-demo,6290000000141,,,,3.75,AED,true,DEMO-PRICE-003,,2026-12-27,Sample shelf tag
+demo-value-grocers,al-reem-demo,6290000000066,demo-basmati-rice-5kg,,,42.00,AED,true,DEMO-PRICE-004,,2026-12-27,Sample shelf tag

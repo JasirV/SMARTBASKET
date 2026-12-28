@@ -1,0 +1,37 @@
+# Ignore dependencies and build output (rebuilt inside the image)
+node_modules
+.next
+out
+build
+coverage
+*.tsbuildinfo
+next-env.d.ts
+
+# Never send secrets or local env files into the build context
+.env
+.env.*
+!.env.example
+
+# Version control and tooling
+.git
+.gitignore
+.vercel
+.agents
+.freebuff
+
+# Tests, docs, and reports are not needed in the image
+e2e
+test-results
+playwright-report
+blob-report
+playwright.config.ts
+docs
+.github
+supabase
+scripts
+public/samples/imports
+
+# Editor and OS files
+.DS_Store
+*.pem
+npm-debug.log*

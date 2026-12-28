@@ -1,0 +1,97 @@
+# SmartBasket UAE - local Docker Compose setup.
+#
+# Production-like app (default):
+#   docker compose up --build
+# Development mode (hot reload, port 3001):
+#   docker compose --profile dev up --build app-dev
+# Optional local PostgreSQL:
+#   docker compose --profile with-db up -d db
+# Optional Redis (not required for the MVP):
+#   docker compose --profile with-redis up -d redis
+#
+# Compose reads build-time public values from the shell or from a `.env` file.
+# Runtime secrets are read from `.env.local` (optional, never committed).
+
+name: smartbasket
+
+services:
+  app:
+    build:
+      context: .
+      target: runner
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL:-}
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY:-}
+    image: smartbasket-uae:local
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    env_file:
+      - path: .env.local
+        required: false
+
+  app-dev:
+    profiles: ["dev"]
+    build:
+      context: .
+      target: dev
+    image: smartbasket-uae:dev
+    restart: unless-stopped
+    command: npm run dev -- -H 0.0.0.0 -p 3000
+    ports:
+      - "${DEV_PORT:-3001}:3000"
+    environment:
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3001}
+      NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL:-}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY:-}
+    env_file:
+      - path: .env.local
+        required: false
+    volumes:
+      - .:/app
+      - dev_node_modules:/app/node_modules
+      - dev_next:/app/.next
+
+  # Optional local PostgreSQL. Supabase remains the managed database provider
+  # for the app; this service is for local database work and future use.
+  db:
+    profiles: ["with-db"]
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-smartbasket}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-smartbasket}
+      POSTGRES_DB: ${POSTGRES_DB:-smartbasket}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER:-smartbasket} -d ${POSTGRES_DB:-smartbasket}",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Optional Redis. The MVP does not need it; nothing in the app requires it.
+  redis:
+    profiles: ["with-redis"]
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  db_data:
+  dev_node_modules:
+  dev_next:
